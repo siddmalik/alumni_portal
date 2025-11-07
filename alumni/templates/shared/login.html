@@ -1,0 +1,75 @@
+{% extends 'shared/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+
+    /* ✅ Shift left to compensate sidebar reserved width */
+    margin-left: -240px;
+}
+
+/* ✅ Reset negative margin on small screens */
+@media (max-width: 768px) {
+    .login-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.login-card h3 {
+    font-weight: 700;
+    color: var(--brand);
+    text-align: center;
+}
+
+.login-card p {
+    text-align: center;
+    color: var(--muted);
+}
+
+.btn-login {
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.btn-login:hover {
+    background: var(--brand-dark);
+}
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h3>Welcome Back</h3>
+        <p class="mb-4">Login to access your dashboard</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-login w-100 mt-2">Login</button>
+        </form>
+
+        <p class="small mt-3">
+            New here?
+            <a href="{% url 'alumni:register' %}">Create an account</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

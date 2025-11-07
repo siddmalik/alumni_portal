@@ -1,0 +1,97 @@
+{% extends 'shared/base.html' %}
+{% block title %}Jobs{% endblock %}
+
+{% block content %}
+
+<style>
+.job-list-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    transition: 0.25s ease;
+}
+
+.job-list-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+}
+
+.job-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.job-meta {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.job-desc {
+    color: #374151;
+    font-size: 15px;
+}
+
+.job-date {
+    color: #007bff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.view-btn {
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+</style>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold"><i class="bi bi-briefcase-fill me-2"></i>Jobs & Internships</h3>
+
+  {% if user.alumni_profile %}
+    <a class="btn btn-brand" href="{% url 'alumni:job_create' %}">
+      <i class="bi bi-plus-circle me-1"></i> Post Job
+    </a>
+  {% endif %}
+</div>
+
+<form method="get" class="mb-4">
+  <div class="input-group">
+    <input name="q" value="{{ q }}" class="form-control" placeholder="Search jobs by title or company...">
+    <button class="btn btn-primary">Search</button>
+  </div>
+</form>
+
+
+<div class="row g-3">
+  {% for job in jobs %}
+  <div class="col-md-6">
+    <div class="job-list-card">
+      <div class="d-flex justify-content-between align-items-start">
+
+        <div class="pe-2">
+          <div class="job-title">{{ job.title }}</div>
+          <div class="job-meta">{{ job.company }} • {{ job.location }}</div>
+          <div class="job-desc">{{ job.description|truncatechars:120 }}</div>
+        </div>
+
+        <div class="text-end">
+          <div class="job-date">{{ job.created_at|date:"d M" }}</div>
+          <a class="btn btn-outline-primary view-btn mt-2"
+             href="{% url 'alumni:job_detail' job.pk %}">
+            View
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p class="text-muted">No jobs found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

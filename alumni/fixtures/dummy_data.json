@@ -1,0 +1,140 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "username": "rahul123",
+            "first_name": "Rahul",
+            "last_name": "Verma",
+            "email": "rahul@example.com",
+            "password": "pbkdf2_sha256$dummy",
+            "is_staff": false,
+            "is_superuser": false,
+            "is_active": true,
+            "date_joined": "2025-11-05T14:50:01.858062"
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "username": "aisha007",
+            "first_name": "Aisha",
+            "last_name": "Khan",
+            "email": "aisha@example.com",
+            "password": "pbkdf2_sha256$dummy",
+            "is_staff": false,
+            "is_superuser": false,
+            "is_active": true,
+            "date_joined": "2025-11-05T14:50:01.858062"
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 3,
+        "fields": {
+            "username": "rohan_dev",
+            "first_name": "Rohan",
+            "last_name": "Patel",
+            "email": "rohan@example.com",
+            "password": "pbkdf2_sha256$dummy",
+            "is_staff": false,
+            "is_superuser": false,
+            "is_active": true,
+            "date_joined": "2025-11-05T14:50:01.858062"
+        }
+    },
+    {
+        "model": "alumni.alumniprofile",
+        "pk": 1,
+        "fields": {
+            "user": 1,
+            "verified": true,
+            "phone": "9876543210",
+            "graduation_year": 2022,
+            "branch": "Computer Science",
+            "bio": "Full stack developer working in Bangalore.",
+            "linkedin": "https://linkedin.com/rahul",
+            "github": "https://github.com/rahul",
+            "skills": "Python,Django,React",
+            "achievements": "Hackathon winner",
+            "location": "Bangalore",
+            "resume": "",
+            "mentoring_available": true,
+            "job_interests": "Backend Developer,Software Engineer",
+            "status": "working",
+            "is_donor": false
+        }
+    },
+    {
+        "model": "alumni.alumniprofile",
+        "pk": 2,
+        "fields": {
+            "user": 2,
+            "verified": false,
+            "phone": "9000000000",
+            "graduation_year": 2023,
+            "branch": "IT",
+            "bio": "Pursuing Masters in Data Science",
+            "linkedin": "https://linkedin.com/aisha",
+            "github": "https://github.com/aisha",
+            "skills": "Data Science,ML,Python",
+            "achievements": "",
+            "location": "Delhi",
+            "resume": "",
+            "mentoring_available": false,
+            "job_interests": "Machine Learning,AI Engineer",
+            "status": "studying",
+            "is_donor": false
+        }
+    },
+    {
+        "model": "alumni.jobposting",
+        "pk": 1,
+        "fields": {
+            "employer": 1,
+            "title": "Frontend Developer",
+            "company": "TechCorp",
+            "description": "React developer role with 1+ years experience",
+            "location": "Remote",
+            "experience_required": "1 year",
+            "created_at": "2025-11-05T14:50:01.858062",
+            "apply_link": "https://apply.example.com/job1",
+            "active": true
+        }
+    },
+    {
+        "model": "alumni.event",
+        "pk": 1,
+        "fields": {
+            "title": "Alumni Tech Meetup",
+            "description": "Annual alumni meetup for networking",
+            "date": "2025-11-05T14:50:01.858062",
+            "created_by": 1,
+            "created_at": "2025-11-05T14:50:01.858062",
+            "location": "Mumbai",
+            "banner": ""
+        }
+    },
+    {
+        "model": "alumni.discussion",
+        "pk": 1,
+        "fields": {
+            "event": 1,
+            "user": 2,
+            "message": "Excited to join the meetup!",
+            "created_at": "2025-11-05T14:50:01.858062"
+        }
+    },
+    {
+        "model": "alumni.mentorshiprequest",
+        "pk": 1,
+        "fields": {
+            "mentee": 2,
+            "mentor": 1,
+            "message": "Would love guidance in backend development",
+            "created_at": "2025-11-05T14:50:01.858062",
+            "accepted": false
+        }
+    }
+]

@@ -1,0 +1,105 @@
+{% extends 'shared/base.html' %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+
+<style>
+.job-detail-card {
+    width: 70%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 28px;
+    box-shadow: 0px 8px 28px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease;
+}
+
+.job-header {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.company-location {
+    font-size: 15px;
+    color: #6b7280;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.job-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #374151;
+    margin-bottom: 20px;
+    white-space: pre-line; /* keeps formatting */
+}
+
+.apply-section {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 18px;
+    margin-top: 18px;
+}
+
+
+.btn-apply {
+    background: #007bff; 
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    width: 100%; 
+}
+
+.btn-apply:hover {
+    background: #005ecb;
+}
+
+.apply-form input, 
+.apply-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    margin-bottom: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+</style>
+
+
+<div class="job-detail-card">
+
+  <div class="job-header">{{ job.title }}</div>
+  <div class="company-location">{{ job.company }} • {{ job.location }}</div>
+
+  <div class="job-description">{{ job.description|linebreaks }}</div>
+
+  <div class="apply-section">
+    {% if job.apply_link %}
+      <a href="{{ job.apply_link }}" class="btn-apply" target="_blank">Apply Now</a>
+
+    {% else %}
+      {% if not already_applied %}
+        <form method="post" enctype="multipart/form-data" 
+              action="{% url 'alumni:apply_job' job.pk %}" 
+              class="apply-form">
+          {% csrf_token %}
+          {{ apply_form.as_p }}
+          <button class="btn-apply">Submit Application</button>
+        </form>
+      {% else %}
+        <div class="company-location">✅ You already applied!</div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}

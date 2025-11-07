@@ -1,0 +1,71 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}My Mentorship Requests{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="font-family: 'Segoe UI', Roboto, sans-serif;">
+
+    <h3 class="mb-4 fw-bold text-primary text-center" style="font-size: 1.8rem;">
+        My Mentorship Requests
+    </h3>
+
+    {% if requests %}
+        <div class="row g-4">
+            {% for r in requests %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 rounded-3 h-100"
+                         style="font-size: 0.97rem;">
+                        <div class="card-body p-4">
+
+                            <!-- Mentor row -->
+                            <div class="d-flex align-items-center mb-3">
+                                <strong class="me-2" style="font-size: 1rem;">Mentor:</strong>
+                                <span class="text-dark fw-semibold" style="font-size: 1rem;">
+                                    {{ r.mentor.get_full_name|default:r.mentor.username }}
+                                </span>
+                            </div>
+
+                            <!-- Message -->
+                            <p class="mb-3">
+                                <strong>Message:</strong><br>
+                                <span class="text-muted fw-medium" style="font-size: 0.9rem;">
+                                    {{ r.message|default:"No message provided" }}
+                                </span>
+                            </p>
+
+                            <!-- Time -->
+                            <p class="mb-3">
+                                <strong>Requested At:</strong><br>
+                                <span class="text-secondary fw-medium" style="font-size: 0.9rem;">
+                                    {{ r.created_at|date:"d M Y H:i" }}
+                                </span>
+                            </p>
+
+                            <!-- Status -->
+                            <p class="fw-semibold mb-0">
+                                <strong>Status:</strong>
+                                {% if r.status == 'accepted' %}
+                                    <span class="badge bg-success rounded-pill px-3 py-2 ms-1 fw-semibold"
+                                          style="font-size: 0.85rem;">Accepted</span>
+                                {% elif r.status == 'rejected' %}
+                                    <span class="badge bg-danger rounded-pill px-3 py-2 ms-1 fw-semibold"
+                                          style="font-size: 0.85rem;">Rejected</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2 ms-1 fw-semibold"
+                                          style="font-size: 0.85rem;">Pending</span>
+                                {% endif %}
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="alert alert-info text-center mt-4 fw-semibold" style="font-size: 1rem;">
+            You have not sent any mentorship requests yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

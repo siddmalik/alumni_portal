@@ -1,0 +1,44 @@
+{% extends 'shared/base.html' %}
+{% block title %}Find Mentors{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 850px;">
+
+    <h2 class="fw-bold mb-3">Available Mentors</h2>
+
+    {% if mentors %}
+        <div class="row g-3">
+            {% for m in mentors %}
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 p-3 h-100">
+                    <div class="d-flex align-items-center gap-3">
+
+                        <!-- Avatar -->
+                        <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center"
+                             style="width: 50px; height: 50px; font-weight: 600; font-size: 18px;">
+                            {{ m.user.get_full_name|default:m.user.username|slice:":1" }}
+                        </div>
+
+                        <!-- Mentor Details -->
+                        <div>
+                            <div class="fw-bold">{{ m.user.get_full_name|default:m.user.username }}</div>
+                            <div class="text-muted small">{{ m.branch }}</div>
+                        </div>
+                    </div>
+
+                    <a class="btn btn-primary w-100 mt-3 fw-semibold"
+                       href="{% url 'alumni:request_mentorship' m.user.pk %}">
+                        Request Mentorship
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-4">
+            No mentors available at the moment.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

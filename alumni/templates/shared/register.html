@@ -1,0 +1,156 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<style>
+.register-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 20px;
+    margin-left: -240px;
+}
+
+/* Wider and premium card */
+.register-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 60px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.12);
+    text-align: center; /* ✅ Center all inside */
+}
+
+/* Titles */
+.register-card h3 {
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 5px;
+}
+
+.register-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* Form controls centered */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+    text-align: center;  /* ✅ Center label */
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px 14px;
+    border: 1px solid #d7dce3;
+    width: 80%;           /* ✅ Smaller width to look centered */
+    margin: 0 auto;       /* ✅ Center input box */
+}
+
+.form-control:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(0,86,210,0.12);
+}
+
+/* Section title */
+.section-title {
+    font-weight: 700;
+    margin: 25px 0 15px;
+    color: var(--brand-dark);
+    text-align: center;   /* ✅ Centered */
+}
+
+/* Button */
+.btn-register {
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 10px;
+    width: 80%;
+    margin-top: 20px;
+}
+.btn-register:hover {
+    background: var(--brand-dark);
+}
+</style>
+
+
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h3>Create Account</h3>
+        <p>Join the alumni & student community</p>
+
+        <form method="post" enctype="multipart/form-data" id="regForm">
+            {% csrf_token %}
+
+            <!-- MAIN USER FIELDS -->
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% endfor %}
+
+            <!-- ALUMNI FIELDS -->
+            <div id="alumni-fields" style="display:none;">
+                <h6 class="section-title">Alumni Profile Details</h6>
+
+                {% for field in profile_form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- STUDENT FIELDS -->
+            <div id="student-fields" style="display:none;">
+                <h6 class="section-title">Student Profile Details</h6>
+
+                {% for field in student_form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="btn btn-register">Sign Up</button>
+        </form>
+
+        <p class="text-center mt-3 small">
+            Already have an account?
+            <a href="{% url 'alumni:login' %}">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const roleSelect = document.querySelector("select[name='role']");
+    function toggle(){
+        const role = roleSelect.value;
+        document.getElementById("alumni-fields").style.display = (role === "alumni") ? "block" : "none";
+        document.getElementById("student-fields").style.display = (role === "student") ? "block" : "none";
+    }
+    roleSelect.addEventListener("change", toggle);
+    toggle();
+});
+</script>
+
+{% endblock %}

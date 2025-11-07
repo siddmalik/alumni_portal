@@ -1,0 +1,149 @@
+{% extends 'shared/base.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-card {
+        background: #ffffff;
+        padding: 25px 28px;
+        border-radius: 14px;
+        box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.08);
+        animation: fadeIn 0.4s ease;
+    }
+
+    .profile-header {
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .profile-header h4 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .profile-section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-top: 18px;
+        margin-bottom: 10px;
+        color: #0346a8;
+    }
+
+    .profile-info p {
+        font-size: 15px;
+        margin-bottom: 10px;
+        color: #3f3f3f;
+    }
+
+    .profile-label {
+        font-weight: 600;
+        color: #1e3a8a;
+    }
+
+    .btn-edit-profile {
+        background: #007bff;
+        color: #fff;
+        padding: 10px 25px;
+        font-size: 16px;
+        width: 100%;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+    .btn-edit-profile:hover {
+        opacity: .85;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+
+<div class="row justify-content-center">
+  
+    <div class="col-md-8">
+        <div class="profile-card">
+            <div class="profile-header d-flex align-items-center">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" class="profile-avatar me-3" alt="Avatar">
+                {% endif %}
+                <div>
+                    <h4>{{ profile.user.get_full_name| default:profile.user.username }}</h4>
+                    <p class="text-muted mb-0">{{ profile.status|default:"-" }}</p>
+                </div>
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-section-title">📌 Basic Information</div>
+                <p><span class="profile-label">Location:</span> {{ profile.location|default:"-" }}</p>
+                <p><span class="profile-label">Phone:</span> {{ profile.phone|default:"-" }}</p>
+                <p><span class="profile-label">Branch:</span> {{ profile.branch|default:"-" }}</p>
+                <p><span class="profile-label">Graduation Year:</span> {{ profile.graduation_year|default:"-" }}</p>
+                <p><span class="profile-label">Bio:</span> {{ profile.bio|default:"-" }}</p>
+
+                <div class="profile-section-title">🛠 Skills & Career</div>
+                <p><span class="profile-label">Skills:</span> {{ profile.skills|default:"-" }}</p>
+                <p><span class="profile-label">Job Interests:</span> {{ profile.job_interests|default:"-" }}</p>
+                <p><span class="profile-label">Achievements:</span> {{ profile.achievements|default:"-" }}</p>
+
+                <div class="profile-section-title">🌐 Social Links</div>
+                <p><span class="profile-label">LinkedIn:</span>
+                    {% if profile.linkedin %}
+                        <a href="{{ profile.linkedin }}" target="_blank">{{ profile.linkedin }}</a>
+                    {% else %}-{% endif %}
+                </p>
+                <p><span class="profile-label">GitHub:</span>
+                    {% if profile.github %}
+                        <a href="{{ profile.github }}" target="_blank">{{ profile.github }}</a>
+                    {% else %}-{% endif %}
+                </p>
+
+                <div class="profile-section-title">📎 Documents</div>
+                <p><span class="profile-label">Resume:</span>
+                    {% if profile.resume %}
+                        <a href="{{ profile.resume.url }}" target="_blank">📄 Download Resume</a>
+                    {% else %}-{% endif %}
+                </p>
+
+                <div class="profile-section-title">🎓 Mentorship</div>
+                <p class="mb-1"><span class="profile-label">Available for Mentoring:</span>
+                    {% if profile.mentoring_available %} ✅ Yes {% else %} ❌ No {% endif %}
+                </p>
+                <p><span class="profile-label">Donor:</span>
+                    {% if profile.is_donor %} ✅ Yes {% else %} No {% endif %}
+                </p>
+
+                {% if student_profile %}
+                    <hr class="mt-4 mb-3">
+                    <div class="profile-section-title">🎒 Student Details</div>
+                    <p><span class="profile-label">Branch:</span> {{ student_profile.branch }}</p>
+                    <p><span class="profile-label">Year:</span> {{ student_profile.year }}</p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mt-4 mt-md-0">
+        <a href="{% url 'alumni:edit_profile' %}" class="btn-edit-profile">Edit Profile</a>
+    </div>
+
+</div>
+
+{% endblock %}

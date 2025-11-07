@@ -1,0 +1,53 @@
+{% extends 'shared/base.html' %}
+{% block title %}Mentorship Requests{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Mentorship Requests</h2>
+
+    {% if requests %}
+        {% for r in requests %}
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ r.mentee.get_full_name|default:r.mentee.username }}</strong>
+                        <span class="text-muted small">{{ r.created_at|date:"d M Y H:i" }}</span>
+                    </div>
+
+                    <p class="mt-2 mb-2 text-secondary">{{ r.message }}</p>
+
+                    <p class="fw-bold mb-3">
+                        Status:
+                        {% if r.status == 'accepted' %}
+                            <span class="text-success">Accepted</span>
+                        {% elif r.status == 'rejected' %}
+                            <span class="text-danger">Rejected</span>
+                        {% else %}
+                            <span class="text-warning">Pending</span>
+                        {% endif %}
+                    </p>
+
+                    {% if r.status == 'pending' %}
+                        <form method="post" class="d-flex gap-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="request_id" value="{{ r.id }}">
+                            <button type="submit" name="action" value="accept" class="btn btn-success btn-sm">
+                                Accept
+                            </button>
+                            <button type="submit" name="action" value="reject" class="btn btn-danger btn-sm">
+                                Reject
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No requests received.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

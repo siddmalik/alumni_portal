@@ -1,0 +1,79 @@
+{% extends 'shared/base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-1">
+        Welcome, {{ request.user.get_full_name|default:request.user.username }}
+    </h2>
+    <p class="text-muted mb-4">Student Dashboard</p>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <h3 class="fw-bold">{{ jobs_applied_count }}</h3>
+                <p class="text-muted mb-0">Jobs Applied</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <h3 class="fw-bold">{{ mentors_contacted_count }}</h3>
+                <p class="text-muted mb-0">Mentors Contacted</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommended Jobs Section -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white fw-bold">
+            Recommended Jobs
+            <span class="float-end small text-decoration-none">All jobs</span>
+        </div>
+        <div class="card-body">
+            {% if recent_jobs %}
+                <ul class="list-group list-group-flush">
+                    {% for j in recent_jobs %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ j.title }}</strong><br>
+                                <span class="small text-muted">{{ j.company }}</span>
+                            </div>
+                            <a class="btn btn-sm btn-outline-primary">View</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted mb-0">No jobs available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Available Mentors Section -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">
+            Available Mentors
+            <span class="float-end small text-decoration-none">Find more</span>
+        </div>
+        <div class="card-body">
+            {% if available_mentors %}
+                <ul class="list-group list-group-flush">
+                    {% for m in available_mentors %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ m.user.get_full_name|default:m.user.username }}</strong><br>
+                                <span class="small text-muted">{{ m.branch }}</span>
+                            </div>
+                            <a class="btn btn-sm btn-outline-primary">Request</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted mb-0">No mentors available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

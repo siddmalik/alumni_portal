@@ -1,0 +1,89 @@
+{% extends 'shared/base.html' %}
+{% block title %}Events{% endblock %}
+
+{% block content %}
+
+<style>
+.events-list h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.event-item {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.07);
+    transition: 0.25s;
+}
+
+.event-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 10px 26px rgba(0,0,0,0.10);
+}
+
+.event-item h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #0d6efd;
+}
+
+.event-meta {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.event-description {
+    font-size: 15px;
+    color: #374151;
+    margin-bottom: 14px;
+}
+
+.event-item a {
+    background: #007bff;
+    color: white !important;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.event-item a:hover {
+    background: #005fcc;
+}
+</style>
+
+
+<section class="events-list">
+    <h1>Events</h1>
+
+    {% for ev in events %}
+        <article class="event-item">
+            <header>
+                <h2>{{ ev.title }}</h2>
+                <p class="event-meta">
+                    <time datetime="{{ ev.date }}">{{ ev.date|date:"d M Y" }}</time> • {{ ev.location }}
+                </p>
+            </header>
+
+            <p class="event-description">
+                {{ ev.description|truncatechars:120 }}
+            </p>
+
+            <p>
+                <a href="{% url 'alumni:event_detail' ev.id %}">Details</a>
+            </p>
+        </article>
+    {% empty %}
+        <p class="event-description">No events yet.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}

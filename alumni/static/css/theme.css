@@ -1,0 +1,17 @@
+.transition-bg { transition: background 0.4s, color 0.3s; }
+
+/* DARK THEME */
+body.dark {
+    background: #0d1117;
+    color: #e6e6e6;
+}
+body.dark .card { background: #161b22; color: white; }
+
+/* Hover animation */
+.zoom-card:hover {
+    transform: scale(1.05);
+    transition: .3s;
+}
+
+
+
